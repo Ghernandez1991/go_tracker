@@ -2,9 +2,11 @@ package main
 
 import (
 	"fmt"
+	"os"
 
 	"flag"
 
+	"github.com/Ghernandez1991/go_tracker/utils"
 	"github.com/eiannone/keyboard"
 )
 
@@ -18,6 +20,14 @@ func main() {
 
 	password_length := len(*inputPtr)
 	fmt.Println("Length:", password_length)
+
+	exit_code, error := utils.Password_length_checker(password_length)
+	if error != nil {
+		fmt.Println("Password is too long")
+		fmt.Println("exit code is:", exit_code)
+
+		os.Exit(1)
+	}
 
 	if err := keyboard.Open(); err != nil {
 		panic(err)
@@ -45,5 +55,6 @@ func main() {
 		for _, r := range last_ten_letters {
 			fmt.Printf("%c ", r)
 		}
+		fmt.Printf("You have pressed %d number of characters", counter)
 	}
 }
